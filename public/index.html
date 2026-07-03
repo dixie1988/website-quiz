@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiz Night for Thierry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="stage">
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- HOME VIEW: list of quizzes -->
+  <section id="view-home" class="view card card-wide">
+    <div class="home-intro">
+      <p class="eyebrow">Family Quiz Night</p>
+      <h1>Welcome to the quiz for <span class="highlight">Thierry!</span></h1>
+      <p class="subtitle" id="home-empty-msg">No quizzes yet. Create your first one below.</p>
+    </div>
+
+    <ul class="quiz-list" id="quiz-list"></ul>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="btn-new-quiz">+ Create new quiz</button>
+    </div>
+  </section>
+
+  <!-- NEW / RENAME QUIZ VIEW -->
+  <section id="view-quiz-form" class="view card hidden">
+    <p class="eyebrow" id="quiz-form-eyebrow">New Quiz</p>
+    <h2 id="quiz-form-title">Name your quiz</h2>
+
+    <form id="quiz-name-form">
+      <label class="field">
+        <span>Quiz name</span>
+        <input type="text" id="field-quiz-title" placeholder="Thierry's 40th Birthday Quiz" required />
+      </label>
+
+      <div class="button-row">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-quiz-form">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create quiz</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- EDIT MENU / LIST VIEW -->
+  <section id="view-edit" class="view card card-wide hidden">
+    <p class="eyebrow" id="edit-quiz-eyebrow">Question Bank</p>
+    <h2 id="edit-quiz-heading">Edit questions</h2>
+    <p class="subtitle" id="edit-empty-msg">No questions yet. Add your first one below.</p>
+
+    <ul class="question-list" id="question-list"></ul>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="btn-add">Add question</button>
+      <button class="btn btn-ghost" id="btn-back-home-1">Back to home</button>
+    </div>
+  </section>
+
+  <!-- ADD / EDIT QUESTION FORM VIEW -->
+  <section id="view-form" class="view card card-wide hidden">
+    <p class="eyebrow" id="form-eyebrow">New Question</p>
+    <h2 id="form-title">Add a question</h2>
+
+    <form id="question-form">
+      <label class="field">
+        <span>Question</span>
+        <input type="text" id="field-question" placeholder="What year did Thierry learn to swim?" required />
+      </label>
+
+      <div class="choices-wrap" id="choices-wrap">
+        <!-- choice rows injected by JS -->
+      </div>
+
+      <button type="button" class="btn btn-text" id="btn-add-choice">+ Add another choice</button>
+
+      <p class="hint">Select the radio button next to the correct answer.</p>
+
+      <div class="button-row">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-form">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btn-save-question">Save question</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- QUIZ VIEW (playing) -->
+  <section id="view-quiz" class="view card card-wide hidden">
+    <div class="quiz-header">
+      <p class="eyebrow" id="quiz-progress">Question 1 of 1</p>
+      <p class="eyebrow score-live">Score: <span id="quiz-score">0</span></p>
+    </div>
+    <h2 id="quiz-question">Question text</h2>
+
+    <div class="quiz-choices" id="quiz-choices"></div>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="btn-confirm" disabled>Confirm answer</button>
+      <button class="btn btn-primary hidden" id="btn-next">Next question</button>
+    </div>
+  </section>
+
+  <!-- NO QUESTIONS FALLBACK -->
+  <section id="view-no-questions" class="view card hidden">
+    <p class="eyebrow">Empty Question Bank</p>
+    <h2>There's nothing to play yet</h2>
+    <p class="subtitle">Add a few questions first, then come back and start the quiz.</p>
+    <div class="button-row">
+      <button class="btn btn-primary" id="btn-go-edit">Add questions</button>
+      <button class="btn btn-ghost" id="btn-back-home-2">Back to home</button>
+    </div>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section id="view-results" class="view card hidden">
+    <p class="eyebrow" id="results-quiz-title">Final Score</p>
+    <h2 id="results-headline">Nice playing!</h2>
+
+    <div class="ring-wrap">
+      <svg viewBox="0 0 220 220" class="ring-svg" id="ring-svg">
+        <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+        <circle class="ring-fill" cx="110" cy="110" r="96" id="ring-fill"></circle>
+      </svg>
+      <div class="ring-label">
+        <span id="results-score">0</span>
+        <span class="ring-slash">/</span>
+        <span id="results-total">0</span>
+      </div>
+    </div>
+
+    <p class="results-caption" id="results-caption"></p>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="btn-play-again">Play again</button>
+      <button class="btn btn-ghost" id="btn-back-home-3">Back to home</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
