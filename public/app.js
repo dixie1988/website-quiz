@@ -100,7 +100,7 @@ async function apiLogScore(score, total) {
   }
 }
 
-// ---------- home: quiz list ----------
+// ---------- accueil : liste des quiz ----------
 
 async function loadAndRenderQuizList() {
   quizzes = await apiGetQuizzes();
@@ -136,17 +136,17 @@ async function loadAndRenderQuizList() {
 
     const playBtn = document.createElement('button');
     playBtn.className = 'icon-btn';
-    playBtn.textContent = 'Play';
+    playBtn.textContent = 'Jouer';
     playBtn.addEventListener('click', () => startQuiz(q));
 
     const editBtn = document.createElement('button');
     editBtn.className = 'icon-btn';
-    editBtn.textContent = 'Edit';
+    editBtn.textContent = 'Modifier';
     editBtn.addEventListener('click', () => openQuizEditor(q));
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'icon-btn danger';
-    deleteBtn.textContent = 'Delete';
+    deleteBtn.textContent = 'Supprimer';
     deleteBtn.addEventListener('click', () => handleDeleteQuiz(q));
 
     actions.append(playBtn, editBtn, deleteBtn);
@@ -156,7 +156,7 @@ async function loadAndRenderQuizList() {
 }
 
 async function handleDeleteQuiz(quiz) {
-  const confirmed = window.confirm(`Delete "${quiz.title}" and all of its questions? This cannot be undone.`);
+  const confirmed = window.confirm(`Supprimer « ${quiz.title} » et toutes ses questions ? Cette action est irréversible.`);
   if (!confirmed) return;
   await apiDeleteQuiz(quiz.id);
   await loadAndRenderQuizList();
@@ -175,11 +175,11 @@ document.getElementById('btn-back-home-3').addEventListener('click', async () =>
   showView('home');
 });
 
-// ---------- new quiz form ----------
+// ---------- formulaire nouveau quiz ----------
 
 document.getElementById('btn-new-quiz').addEventListener('click', () => {
-  document.getElementById('quiz-form-eyebrow').textContent = 'New Quiz';
-  document.getElementById('quiz-form-title').textContent = 'Name your quiz';
+  document.getElementById('quiz-form-eyebrow').textContent = 'Nouveau Quiz';
+  document.getElementById('quiz-form-title').textContent = 'Nommez votre quiz';
   document.getElementById('field-quiz-title').value = '';
   showView('quizForm');
 });
@@ -198,7 +198,7 @@ document.getElementById('quiz-name-form').addEventListener('submit', async (e) =
   await openQuizEditor(quiz);
 });
 
-// ---------- edit questions (scoped to a quiz) ----------
+// ---------- modification des questions (liée à un quiz) ----------
 
 async function openQuizEditor(quiz) {
   currentQuiz = quiz;
@@ -208,7 +208,7 @@ async function openQuizEditor(quiz) {
 
 async function loadAndRenderQuestionList() {
   document.getElementById('edit-quiz-eyebrow').textContent = currentQuiz.title;
-  document.getElementById('edit-quiz-heading').textContent = 'Edit questions';
+  document.getElementById('edit-quiz-heading').textContent = 'Modifier les questions';
 
   questions = await apiGetQuestions(currentQuiz.id);
   const list = document.getElementById('question-list');
@@ -233,12 +233,12 @@ async function loadAndRenderQuestionList() {
 
     const editBtn = document.createElement('button');
     editBtn.className = 'icon-btn';
-    editBtn.textContent = 'Edit';
+    editBtn.textContent = 'Modifier';
     editBtn.addEventListener('click', () => openForm(q));
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'icon-btn danger';
-    deleteBtn.textContent = 'Delete';
+    deleteBtn.textContent = 'Supprimer';
     deleteBtn.addEventListener('click', () => handleDelete(q.id));
 
     actions.append(editBtn, deleteBtn);
@@ -248,13 +248,13 @@ async function loadAndRenderQuestionList() {
 }
 
 async function handleDelete(id) {
-  const confirmed = window.confirm('Delete this question? This cannot be undone.');
+  const confirmed = window.confirm('Supprimer cette question ? Cette action est irréversible.');
   if (!confirmed) return;
   await apiDeleteQuestion(id);
   await loadAndRenderQuestionList();
 }
 
-// ---------- add / edit question form ----------
+// ---------- formulaire ajout / modification de question ----------
 
 document.getElementById('btn-add').addEventListener('click', () => openForm(null));
 document.getElementById('btn-cancel-form').addEventListener('click', async () => {
@@ -264,8 +264,8 @@ document.getElementById('btn-cancel-form').addEventListener('click', async () =>
 
 function openForm(question) {
   editingId = question ? question.id : null;
-  document.getElementById('form-eyebrow').textContent = question ? 'Edit Question' : 'New Question';
-  document.getElementById('form-title').textContent = question ? 'Edit question' : 'Add a question';
+  document.getElementById('form-eyebrow').textContent = question ? 'Modifier la Question' : 'Nouvelle Question';
+  document.getElementById('form-title').textContent = question ? 'Modifier la question' : 'Ajouter une question';
   document.getElementById('field-question').value = question ? question.question : '';
 
   const wrap = document.getElementById('choices-wrap');
@@ -297,7 +297,7 @@ function addChoiceRow(value, checked) {
 
   const text = document.createElement('input');
   text.type = 'text';
-  text.placeholder = 'Answer option';
+  text.placeholder = 'Option de réponse';
   text.value = value;
   text.required = true;
 
@@ -305,9 +305,9 @@ function addChoiceRow(value, checked) {
   removeBtn.type = 'button';
   removeBtn.className = 'remove-choice';
   removeBtn.textContent = '\u00d7';
-  removeBtn.title = 'Remove this choice';
+  removeBtn.title = 'Supprimer cette réponse';
   removeBtn.addEventListener('click', () => {
-    if (wrap.children.length <= 2) return; // keep at least 2 choices
+    if (wrap.children.length <= 2) return; // garder au moins 2 réponses
     const wasChecked = radio.checked;
     row.remove();
     if (wasChecked) {
@@ -329,7 +329,7 @@ document.getElementById('question-form').addEventListener('submit', async (e) =>
   const correctIndex = rows.findIndex((r) => r.querySelector('input[type="radio"]').checked);
 
   if (!questionText || choices.some((c) => !c) || correctIndex === -1) {
-    alert('Please fill in the question, every answer option, and mark the correct one.');
+    alert('Merci de remplir la question, toutes les options de réponse, et d\'indiquer la bonne réponse.');
     return;
   }
 
@@ -346,7 +346,7 @@ document.getElementById('question-form').addEventListener('submit', async (e) =>
   showView('edit');
 });
 
-// ---------- quiz (playing) ----------
+// ---------- quiz (en train de jouer) ----------
 
 async function startQuiz(quiz) {
   currentQuiz = quiz;
@@ -377,7 +377,7 @@ function renderQuizQuestion() {
   hasAnswered = false;
   const q = quizOrder[quizIndex];
 
-  document.getElementById('quiz-progress').textContent = `Question ${quizIndex + 1} of ${quizOrder.length}`;
+  document.getElementById('quiz-progress').textContent = `Question ${quizIndex + 1} sur ${quizOrder.length}`;
   document.getElementById('quiz-score').textContent = quizScore;
   document.getElementById('quiz-question').textContent = q.question;
 
@@ -453,12 +453,12 @@ async function finishQuiz() {
   showResults(quizScore, total);
 }
 
-// ---------- results ----------
+// ---------- résultats ----------
 
 function showResults(score, total) {
   showView('results');
 
-  document.getElementById('results-quiz-title').textContent = currentQuiz ? currentQuiz.title : 'Final Score';
+  document.getElementById('results-quiz-title').textContent = currentQuiz ? currentQuiz.title : 'Score Final';
   document.getElementById('results-score').textContent = score;
   document.getElementById('results-total').textContent = total;
 
@@ -467,23 +467,23 @@ function showResults(score, total) {
   const caption = document.getElementById('results-caption');
 
   if (percent >= 90) {
-    headline.textContent = 'Quiz champion!';
-    caption.textContent = 'Nearly a clean sweep — well played.';
+    headline.textContent = 'Champion du quiz !';
+    caption.textContent = 'Presque un sans-faute — bravo !';
   } else if (percent >= 70) {
-    headline.textContent = 'Great effort!';
-    caption.textContent = "That's a strong score.";
+    headline.textContent = 'Bel effort !';
+    caption.textContent = "C'est un très bon score.";
   } else if (percent >= 40) {
-    headline.textContent = 'Not bad at all!';
-    caption.textContent = 'A solid showing.';
+    headline.textContent = 'Pas mal du tout !';
+    caption.textContent = 'Une belle performance.';
   } else {
-    headline.textContent = 'Nice try!';
-    caption.textContent = 'Play again and see if you can beat that.';
+    headline.textContent = 'Bien essayé !';
+    caption.textContent = 'Rejouez pour voir si vous pouvez faire mieux.';
   }
 
   animateRing(percent);
 }
 
-const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // matches r=96 in the SVG
+const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // correspond au r=96 dans le SVG
 
 function animateRing(percent) {
   const ring = document.getElementById('ring-fill');
@@ -492,23 +492,23 @@ function animateRing(percent) {
 
   ring.style.stroke = colorForPercent(clamped);
 
-  // Reset instantly to full offset, then animate to target on the next frame
+  // Réinitialise instantanément à l'offset complet, puis anime vers la cible
   ring.style.transition = 'none';
   ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
   // eslint-disable-next-line no-unused-expressions
-  ring.getBoundingClientRect(); // force reflow
+  ring.getBoundingClientRect(); // force le reflow
   requestAnimationFrame(() => {
     ring.style.transition = '';
     ring.style.strokeDashoffset = String(offset);
   });
 }
 
-// Red -> amber -> deep green, interpolated smoothly across 0-100%
+// Rouge -> ambre -> vert profond, interpolé en douceur sur 0-100%
 function colorForPercent(percent) {
   const stops = [
-    { pct: 0, color: [255, 75, 75] },   // red
-    { pct: 50, color: [245, 166, 35] }, // amber
-    { pct: 100, color: [31, 168, 114] }, // deep green
+    { pct: 0, color: [255, 75, 75] },   // rouge
+    { pct: 50, color: [245, 166, 35] }, // ambre
+    { pct: 100, color: [31, 168, 114] }, // vert profond
   ];
 
   let lower = stops[0];
@@ -530,6 +530,6 @@ function colorForPercent(percent) {
 
 document.getElementById('btn-play-again').addEventListener('click', () => startQuiz(currentQuiz));
 
-// ---------- init ----------
+// ---------- initialisation ----------
 
 loadAndRenderQuizList().then(() => showView('home'));

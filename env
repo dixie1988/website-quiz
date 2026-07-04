@@ -1,4 +1,0 @@
-# Copy this file to .env and fill in your real Neon connection string.
-# Get this from your Neon project dashboard -> Connection Details.
-# It should already include ?sslmode=require at the end.
-DATABASE_URL=postgresql://neondb_owner:npg_zCdFOTcQB97w@ep-soft-paper-as5qtw5q-pooler.c-4.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require

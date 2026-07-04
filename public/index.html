@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Quiz Night for Thierry</title>
+<title>Soirée Quiz pour Thierry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,110 +14,110 @@
 <div class="stage">
   <div class="glow" aria-hidden="true"></div>
 
-  <!-- HOME VIEW: list of quizzes -->
+  <!-- ACCUEIL : liste des quiz -->
   <section id="view-home" class="view card card-wide">
     <div class="home-intro">
-      <p class="eyebrow">Family Quiz Night</p>
-      <h1>Welcome to the quiz for <span class="highlight">Thierry!</span></h1>
-      <p class="subtitle" id="home-empty-msg">No quizzes yet. Create your first one below.</p>
+      <p class="eyebrow">Soirée Quiz en Famille</p>
+      <h1>Bienvenue au quiz pour <span class="highlight">Thierry !</span></h1>
+      <p class="subtitle" id="home-empty-msg">Aucun quiz pour l'instant. Créez votre premier ci-dessous.</p>
     </div>
 
     <ul class="quiz-list" id="quiz-list"></ul>
 
     <div class="button-row">
-      <button class="btn btn-primary" id="btn-new-quiz">+ Create new quiz</button>
+      <button class="btn btn-primary" id="btn-new-quiz">+ Créer un nouveau quiz</button>
     </div>
   </section>
 
-  <!-- NEW / RENAME QUIZ VIEW -->
+  <!-- CRÉATION / RENOMMAGE D'UN QUIZ -->
   <section id="view-quiz-form" class="view card hidden">
-    <p class="eyebrow" id="quiz-form-eyebrow">New Quiz</p>
-    <h2 id="quiz-form-title">Name your quiz</h2>
+    <p class="eyebrow" id="quiz-form-eyebrow">Nouveau Quiz</p>
+    <h2 id="quiz-form-title">Nommez votre quiz</h2>
 
     <form id="quiz-name-form">
       <label class="field">
-        <span>Quiz name</span>
-        <input type="text" id="field-quiz-title" placeholder="Thierry's 40th Birthday Quiz" required />
+        <span>Nom du quiz</span>
+        <input type="text" id="field-quiz-title" placeholder="Quiz des 40 ans de Thierry" required />
       </label>
 
       <div class="button-row">
-        <button type="button" class="btn btn-ghost" id="btn-cancel-quiz-form">Cancel</button>
-        <button type="submit" class="btn btn-primary">Create quiz</button>
+        <button type="button" class="btn btn-ghost" id="btn-cancel-quiz-form">Annuler</button>
+        <button type="submit" class="btn btn-primary">Créer le quiz</button>
       </div>
     </form>
   </section>
 
-  <!-- EDIT MENU / LIST VIEW -->
+  <!-- MENU / LISTE DE MODIFICATION -->
   <section id="view-edit" class="view card card-wide hidden">
-    <p class="eyebrow" id="edit-quiz-eyebrow">Question Bank</p>
-    <h2 id="edit-quiz-heading">Edit questions</h2>
-    <p class="subtitle" id="edit-empty-msg">No questions yet. Add your first one below.</p>
+    <p class="eyebrow" id="edit-quiz-eyebrow">Banque de Questions</p>
+    <h2 id="edit-quiz-heading">Modifier les questions</h2>
+    <p class="subtitle" id="edit-empty-msg">Aucune question pour l'instant. Ajoutez-en une ci-dessous.</p>
 
     <ul class="question-list" id="question-list"></ul>
 
     <div class="button-row">
-      <button class="btn btn-primary" id="btn-add">Add question</button>
-      <button class="btn btn-ghost" id="btn-back-home-1">Back to home</button>
+      <button class="btn btn-primary" id="btn-add">Ajouter une question</button>
+      <button class="btn btn-ghost" id="btn-back-home-1">Retour à l'accueil</button>
     </div>
   </section>
 
-  <!-- ADD / EDIT QUESTION FORM VIEW -->
+  <!-- FORMULAIRE AJOUT / MODIFICATION DE QUESTION -->
   <section id="view-form" class="view card card-wide hidden">
-    <p class="eyebrow" id="form-eyebrow">New Question</p>
-    <h2 id="form-title">Add a question</h2>
+    <p class="eyebrow" id="form-eyebrow">Nouvelle Question</p>
+    <h2 id="form-title">Ajouter une question</h2>
 
     <form id="question-form">
       <label class="field">
         <span>Question</span>
-        <input type="text" id="field-question" placeholder="What year did Thierry learn to swim?" required />
+        <input type="text" id="field-question" placeholder="En quelle année Thierry a-t-il appris à nager ?" required />
       </label>
 
       <div class="choices-wrap" id="choices-wrap">
-        <!-- choice rows injected by JS -->
+        <!-- lignes de réponses ajoutées par JS -->
       </div>
 
-      <button type="button" class="btn btn-text" id="btn-add-choice">+ Add another choice</button>
+      <button type="button" class="btn btn-text" id="btn-add-choice">+ Ajouter une autre réponse</button>
 
-      <p class="hint">Select the radio button next to the correct answer.</p>
+      <p class="hint">Sélectionnez le bouton radio à côté de la bonne réponse.</p>
 
       <div class="button-row">
-        <button type="button" class="btn btn-ghost" id="btn-cancel-form">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-question">Save question</button>
+        <button type="button" class="btn btn-ghost" id="btn-cancel-form">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="btn-save-question">Enregistrer la question</button>
       </div>
     </form>
   </section>
 
-  <!-- QUIZ VIEW (playing) -->
+  <!-- VUE DU QUIZ (en train de jouer) -->
   <section id="view-quiz" class="view card card-wide hidden">
     <div class="quiz-header">
-      <p class="eyebrow" id="quiz-progress">Question 1 of 1</p>
-      <p class="eyebrow score-live">Score: <span id="quiz-score">0</span></p>
+      <p class="eyebrow" id="quiz-progress">Question 1 sur 1</p>
+      <p class="eyebrow score-live">Score : <span id="quiz-score">0</span></p>
     </div>
-    <h2 id="quiz-question">Question text</h2>
+    <h2 id="quiz-question">Texte de la question</h2>
 
     <div class="quiz-choices" id="quiz-choices"></div>
 
     <div class="button-row">
-      <button class="btn btn-primary" id="btn-confirm" disabled>Confirm answer</button>
-      <button class="btn btn-primary hidden" id="btn-next">Next question</button>
+      <button class="btn btn-primary" id="btn-confirm" disabled>Valider la réponse</button>
+      <button class="btn btn-primary hidden" id="btn-next">Question suivante</button>
     </div>
   </section>
 
-  <!-- NO QUESTIONS FALLBACK -->
+  <!-- AUCUNE QUESTION -->
   <section id="view-no-questions" class="view card hidden">
-    <p class="eyebrow">Empty Question Bank</p>
-    <h2>There's nothing to play yet</h2>
-    <p class="subtitle">Add a few questions first, then come back and start the quiz.</p>
+    <p class="eyebrow">Banque de Questions Vide</p>
+    <h2>Il n'y a encore rien à jouer</h2>
+    <p class="subtitle">Ajoutez d'abord quelques questions, puis revenez lancer le quiz.</p>
     <div class="button-row">
-      <button class="btn btn-primary" id="btn-go-edit">Add questions</button>
-      <button class="btn btn-ghost" id="btn-back-home-2">Back to home</button>
+      <button class="btn btn-primary" id="btn-go-edit">Ajouter des questions</button>
+      <button class="btn btn-ghost" id="btn-back-home-2">Retour à l'accueil</button>
     </div>
   </section>
 
-  <!-- RESULTS VIEW -->
+  <!-- RÉSULTATS -->
   <section id="view-results" class="view card hidden">
-    <p class="eyebrow" id="results-quiz-title">Final Score</p>
-    <h2 id="results-headline">Nice playing!</h2>
+    <p class="eyebrow" id="results-quiz-title">Score Final</p>
+    <h2 id="results-headline">Bien joué !</h2>
 
     <div class="ring-wrap">
       <svg viewBox="0 0 220 220" class="ring-svg" id="ring-svg">
@@ -134,8 +134,8 @@
     <p class="results-caption" id="results-caption"></p>
 
     <div class="button-row">
-      <button class="btn btn-primary" id="btn-play-again">Play again</button>
-      <button class="btn btn-ghost" id="btn-back-home-3">Back to home</button>
+      <button class="btn btn-primary" id="btn-play-again">Rejouer</button>
+      <button class="btn btn-ghost" id="btn-back-home-3">Retour à l'accueil</button>
     </div>
   </section>
 
